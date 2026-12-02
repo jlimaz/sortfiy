@@ -1,4 +1,3 @@
 # Sortfiy
 
-
-data structures final project
+Data structures final project
