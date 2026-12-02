@@ -1,4 +1,4 @@
-from engine.trace import make_step
+from engine.helpers import make_step
 
 def binary_search(array, target):
     low = 0

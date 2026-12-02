@@ -1,4 +1,5 @@
-from engine.trace import make_step
+from engine.helpers import make_step, merge
+
 
 def bubble_sort(array):
     arr = list(array)
@@ -61,5 +62,23 @@ def insertion_sort(array):
             swaps += 1
             yield make_step(arr, "swap", pointers={"i": i, "j": j - 1}, comparisons=comparisons, swaps=swaps)
             j -= 1
+
+    yield make_step(arr, "done", comparisons=comparisons, swaps=swaps, result=arr)
+
+def merge_sort(array):
+    arr = list(array)
+    n = len(arr)
+    comparisons = 0
+    swaps = 0
+
+    width = 1
+    while width < n:
+        for lo in range(0, n, 2 * width):
+            mid = min(lo + width, n)
+            hi = min(lo + 2 * width, n)
+            if mid >= hi:  # no right half to merge with
+                continue
+            comparisons = yield from merge(arr, lo, mid, hi, comparisons, swaps)
+        width *= 2
 
     yield make_step(arr, "done", comparisons=comparisons, swaps=swaps, result=arr)
