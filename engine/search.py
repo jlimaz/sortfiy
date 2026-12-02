@@ -16,7 +16,7 @@ def binary_search(array, target):
         elif array[mid] < target:
             low = mid + 1
         else:
-            high = mid + 1
+            high = mid - 1
 
     yield make_step(array, "not_found", comparisons=comparisons, result=-1)
 
