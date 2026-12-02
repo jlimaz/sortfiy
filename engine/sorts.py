@@ -1,4 +1,4 @@
-from engine.helpers import make_step, merge
+from engine.helpers import make_step, merge, partition
 
 
 def bubble_sort(array):
@@ -80,5 +80,22 @@ def merge_sort(array):
                 continue
             comparisons = yield from merge(arr, lo, mid, hi, comparisons, swaps)
         width *= 2
+
+    yield make_step(arr, "done", comparisons=comparisons, swaps=swaps, result=arr)
+
+def quick_sort(array):
+    arr = list(array)
+    n = len(arr)
+    comparisons = 0
+    swaps = 0
+
+    stack = [(0, n - 1)]  # ranges still to sort
+    while stack:
+        low, high = stack.pop()
+        if low >= high:  # 0 or 1 element: already sorted
+            continue
+        p, comparisons, swaps = yield from partition(arr, low, high, comparisons, swaps)
+        stack.append((p + 1, high))  # right side
+        stack.append((low, p - 1))  # left side (pushed last, so it runs first)
 
     yield make_step(arr, "done", comparisons=comparisons, swaps=swaps, result=arr)
