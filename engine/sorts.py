@@ -35,10 +35,31 @@ def selection_sort(array):
             if arr[j] < arr[currMin]:
                 currMin = j
                 yield make_step(arr, "new_min", pointers={"i": i, "min": currMin}, comparisons=comparisons, swaps=swaps)
-                
+
         if currMin != i:
             swaps += 1
             arr[currMin], arr[i] = arr[i], arr[currMin]
             yield make_step(arr, "swap", pointers={"i": i, "j": currMin}, comparisons=comparisons, swaps=swaps)
     
+    yield make_step(arr, "done", comparisons=comparisons, swaps=swaps, result=arr)
+
+def insertion_sort(array):
+    arr = list(array)
+    comparisons = 0
+    swaps = 0
+
+    for i in range (1, len(arr)):
+        j = i
+        while j > 0:
+            comparisons += 1
+            yield make_step(arr, "compare", pointers={"i": i, "j": j}, comparisons=comparisons, swaps=swaps)
+            
+            if arr[j - 1] <= arr[j]:
+                break
+
+            arr[j - 1], arr [j] = arr[j], arr[j - 1]
+            swaps += 1
+            yield make_step(arr, "swap", pointers={"i": i, "j": j - 1}, comparisons=comparisons, swaps=swaps)
+            j -= 1
+
     yield make_step(arr, "done", comparisons=comparisons, swaps=swaps, result=arr)
