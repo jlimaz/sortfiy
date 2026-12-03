@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #8c8c8c;
+  --rule: #ececec;
+  --bar: #dcdcdc;
+  --out: #f3f3f3;
+  --compare: #3e5bd8;
+  --swap: #e05a5f;
+  --pivot: #e0a040;
+  --sorted: #2e9c7a;
+}
+
+.dark {
+  --bg: #0e0e0e;
+  --ink: #ededed;
+  --muted: #7a7a7a;
+  --rule: #1f1f1f;
+  --bar: #2f2f2f;
+  --out: #181818;
+  --compare: #7d94f6;
+  --swap: #f0767c;
+  --pivot: #f0b65c;
+  --sorted: #4bc69b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-bar: var(--bar);
+  --color-out: var(--out);
+  --color-compare: var(--compare);
+  --color-swap: var(--swap);
+  --color-pivot: var(--pivot);
+  --color-sorted: var(--sorted);
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Bordered card whose sections sit side by side, stacked below 760px */
+  .card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .card > * {
+    padding: 16px 20px;
+  }
+  .card > * + * {
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 760px) {
+    .card {
+      flex-direction: row;
+    }
+    .card > * + * {
+      border-top: 0;
+      border-left: 1px solid var(--rule);
+    }
+  }
+
+  /* Thick slider; set --p to the filled percentage */
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    height: 22px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--ink) var(--p, 0%), var(--rule) var(--p, 0%));
+  }
+  .slider::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--rule);
+  }
+  .slider::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ink);
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+  .slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+
+  .number-input {
+    -moz-appearance: textfield;
+  }
+  .number-input::-webkit-inner-spin-button,
+  .number-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
