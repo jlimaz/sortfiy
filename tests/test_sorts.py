@@ -41,7 +41,8 @@ class TestBinarySearch(unittest.TestCase):
 class TestBubbleSort(unittest.TestCase):
     def check(self, data):
         steps = list(bubble_sort(data))  # list() runs the generator to the end
-        self.assertEqual(steps[-1]["result"], sorted(data))
+        self.assertEqual(steps[-1]["array"], sorted(data))
+        self.assertIsNone(steps[-1]["result"])  # sorts have no result
 
     def test_random(self):
         self.check([random.randint(0, 50) for _ in range(30)])
@@ -54,7 +55,8 @@ class TestBubbleSort(unittest.TestCase):
 class TestSelectionSort(unittest.TestCase):
     def check(self, data):
         steps = list(selection_sort(data))  # list() runs the generator to the end
-        self.assertEqual(steps[-1]["result"], sorted(data))
+        self.assertEqual(steps[-1]["array"], sorted(data))
+        self.assertIsNone(steps[-1]["result"])  # sorts have no result
 
     def test_random(self):
         self.check([random.randint(0, 50) for _ in range(30)])
@@ -67,7 +69,8 @@ class TestSelectionSort(unittest.TestCase):
 class TestInsertionSort(unittest.TestCase):
     def check(self, data):
         steps = list(insertion_sort(data))  # list() runs the generator to the end
-        self.assertEqual(steps[-1]["result"], sorted(data))
+        self.assertEqual(steps[-1]["array"], sorted(data))
+        self.assertIsNone(steps[-1]["result"])  # sorts have no result
 
     def test_random(self):
         self.check([random.randint(0, 50) for _ in range(30)])
@@ -80,7 +83,8 @@ class TestInsertionSort(unittest.TestCase):
 class TestMergeSort(unittest.TestCase):
     def check(self, data):
         steps = list(merge_sort(data))  # list() runs the generator to the end
-        self.assertEqual(steps[-1]["result"], sorted(data))
+        self.assertEqual(steps[-1]["array"], sorted(data))
+        self.assertIsNone(steps[-1]["result"])  # sorts have no result
 
     def test_random(self):
         self.check([random.randint(0, 50) for _ in range(30)])
@@ -93,7 +97,8 @@ class TestMergeSort(unittest.TestCase):
 class TestQuickSort(unittest.TestCase):
     def check(self, data):
         steps = list(quick_sort(data))  # list() runs the generator to the end
-        self.assertEqual(steps[-1]["result"], sorted(data))
+        self.assertEqual(steps[-1]["array"], sorted(data))
+        self.assertIsNone(steps[-1]["result"])  # sorts have no result
 
     def test_random(self):
         self.check([random.randint(0, 50) for _ in range(30)])

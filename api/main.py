@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from engine.search import linear_search, binary_search
 from engine.sorts import bubble_sort, selection_sort, insertion_sort, merge_sort, quick_sort
@@ -19,7 +19,8 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 
 class TraceRequest(BaseModel):
-    array: list[int]
+    # every step copies the whole array and the sorts make O(n²) steps, so keep n small.
+    array: list[int] = Field(max_length=128)
     target: int | None = None
 
 
